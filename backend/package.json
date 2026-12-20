@@ -20,7 +20,8 @@
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config ./test/jest-e2e.json",
     "test:mutation": "stryker run",
-    "perf": "ts-node perf/run.ts"
+    "perf": "ts-node perf/run.ts",
+    "db:seed": "prisma db seed --config prisma7.config.ts"
   },
   "dependencies": {
     "@date-fns/tz": "^1.5.0",

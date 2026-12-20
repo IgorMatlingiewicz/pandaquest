@@ -85,7 +85,30 @@ pnpm start
 
 ### 4. Konto
 
-Kont testowych nie ma: załóż własne na ekranie rejestracji (e-mail, nazwa od 3 znaków, hasło od 8 znaków). Domyślne kategorie i przykładowe zadania tworzą się automatycznie, w języku wybranym przy rejestracji. Po pierwszym zalogowaniu startuje samouczek.
+Załóż własne konto na ekranie rejestracji (e-mail, nazwa od 3 znaków, hasło od 8 znaków). Domyślne kategorie i przykładowe zadania tworzą się automatycznie, w języku wybranym przy rejestracji. Po pierwszym zalogowaniu startuje samouczek. Gotowe konta z historią użytkowania daje seed opisany niżej.
+
+### 5. Dane przykładowe (opcjonalnie)
+
+Z katalogu `backend/`, po migracjach:
+
+```bash
+pnpm db:seed
+```
+
+To samo bez skryptu: `pnpm exec prisma db seed --config prisma7.config.ts`. Prisma uruchamia polecenie z pola `migrations.seed` w `prisma7.config.ts`, czyli `prisma/seed.ts`.
+
+Seed tworzy 4 fikcyjne konta, wszystkie z hasłem `Haslo1234!` i strefą Europe/Warsaw:
+
+| Konto | E-mail | Zawartość |
+| --- | --- | --- |
+| Ola | `ola@example.com` | najbardziej aktywna: ok. 5 tygodni historii, seria dni, poziom 12, kilka odznak i gablotka z 3 odznakami, 2 ciągi czasowe, własna kategoria z zadaniem z postępem |
+| Kuba | `kuba@example.com` | średnio aktywny: ok. 3 tygodnie, 1 ciąg czasowy, własna kategoria |
+| Marta | `marta@example.com` | początkująca: od 3 dni, kilka ukończonych zadań, samouczek ukończony |
+| Zosia | `zosia@example.com` | świeże konto po angielsku: tylko przykładowe kategorie i zadania, samouczek nierozpoczęty |
+
+Znajomości: Ola–Kuba i Ola–Marta przyjęte, zaproszenie Zosi do Oli czeka.
+
+Dane powstają przez serwisy aplikacji, a historia jest odtwarzana z przesuniętym zegarem, więc XP, poziomy, serie i odznaki liczy sam system. Historia kończy się w dniu poprzedzającym uruchomienie. Seed usuwa i tworzy od nowa **tylko te 4 konta** (po adresach e-mail), więc można go uruchamiać wielokrotnie. Innych kont nie zmienia, usunięta zostaje jedynie ich ewentualna znajomość z kontem przykładowym.
 
 ## Testy i jakość kodu
 
